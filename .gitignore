@@ -1,0 +1,18 @@
+# macOS 和编辑器本机设置
+.DS_Store
+.idea/
+.vscode/
+xcuserdata/
+
+# 构建和 Python 缓存
+/build/
+.build/
+DerivedData/
+__pycache__/
+*.py[cod]
+
+# 本地配置与日志
+.env
+.env.*
+!.env.example
+*.log

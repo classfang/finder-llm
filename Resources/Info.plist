@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleIdentifier</key><string>local.finder-llm.summary</string>
+<key>CFBundleName</key><string>访达智能</string>
+<key>CFBundleDisplayName</key><string>访达智能</string>
+<key>CFBundleExecutable</key><string>FinderLLM</string>
+<key>CFBundleIconFile</key><string>AppIcon.icns</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleVersion</key><string>1</string>
+<key>CFBundleShortVersionString</key><string>0.1</string>
+<key>LSUIElement</key><true/>
+<key>NSAppleEventsUsageDescription</key><string>读取访达当前选中的文件及窗口位置，以便在窗口底部显示摘要。</string>
+</dict></plist>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="blue" x2=".7" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#55ddff"/><stop offset=".48" stop-color="#17abf5"/><stop offset="1" stop-color="#2466d7"/>
+    </linearGradient>
+    <linearGradient id="ice" x1=".2" x2=".9" y2="1">
+      <stop stop-color="#f5ffff"/><stop offset=".55" stop-color="#c4ebff"/><stop offset="1" stop-color="#9cbdff"/>
+    </linearGradient>
+    <linearGradient id="spark" x2=".8" y2="1">
+      <stop stop-color="#5272ed"/><stop offset="1" stop-color="#362d96"/>
+    </linearGradient>
+    <clipPath id="tile"><rect x="100" y="100" width="824" height="824" rx="188"/></clipPath>
+  </defs>
+  <rect x="100" y="112" width="824" height="824" rx="188" fill="#182e69" opacity=".16"/>
+  <g clip-path="url(#tile)">
+    <rect x="100" y="100" width="824" height="824" fill="url(#blue)"/>
+    <path d="M604 99 C568 112 554 139 542 180 L447 484 Q439 512 466 512 H545 C535 655 543 803 569 928 H927 V99Z" fill="url(#ice)"/>
+    <path d="M318 378v54m353-54v54 M306 639 C403 758 624 774 741 639" fill="none" stroke="#143459" stroke-width="39" stroke-linecap="round"/>
+  </g>
+  <path d="M791 108 Q809 217 912 235 Q809 253 791 362 Q773 253 670 235 Q773 217 791 108Z" fill="url(#spark)" stroke="#ecfaff" stroke-width="14" stroke-linejoin="round"/>
+</svg>
