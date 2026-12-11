@@ -6,9 +6,23 @@
 
 在访达窗口单选文件，窗口右下角会显示文件名和一句中文摘要。可以继续用方向键或鼠标选择其他文件，浮层允许点击穿透。取消选择、多选、选择文件夹或切换到其他应用时，浮层自动隐藏。
 
+## 使用示例
+
+### 活动通知图片
+
+![选中 09.jpg 后，摘要显示“旧物修理日”将在周六 10:00–12:00 于社区工坊举行](docs/screenshots/summary-jpeg.png)
+
+### CSV 表格
+
+![选中 03.csv 后，摘要说明表格记录了西门、湖畔和北楼三个站点的周末借车次数](docs/screenshots/summary-csv.png)
+
+### Python 代码
+
+![选中 05.py 后，摘要说明函数用于判断订单金额是否达到 80 元包邮门槛](docs/screenshots/summary-python.png)
+
 ## 构建和运行
 
-需要 macOS、Xcode Command Line Tools（提供 Swift 和系统 python3）以及已经登录、支持 `codex exec --ephemeral` 的 Codex CLI。应用会在 PATH、`/opt/homebrew/bin` 和 `/usr/local/bin` 中查找 Codex。图片描述需要当前模型支持视觉输入。
+需要 macOS、Xcode Command Line Tools（提供 Swift 和系统 python3）以及已经登录、支持 `codex exec --ephemeral` 的 Codex CLI。应用会在 PATH、`/opt/homebrew/bin` 和 `/usr/local/bin` 中查找 Codex。找不到时会搜索 nvm 安装目录，选择已安装 Codex 的最高稳定 Node 版本；手动选择 npm 包内的 codex.js 时会使用该安装前缀的 Node。图片描述需要当前模型支持视觉输入。
 
 ```sh
 ./build.sh

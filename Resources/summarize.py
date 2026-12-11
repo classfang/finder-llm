@@ -2,6 +2,7 @@
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import signal
 import subprocess
@@ -13,11 +14,27 @@ def resolve_codex(executable=""):
     os.environ['PATH'] = os.pathsep.join([os.environ.get('PATH', ''), '/opt/homebrew/bin', '/usr/local/bin'])
     if executable and not Path(executable).is_absolute():
         raise ValueError("请输入 Codex 可执行文件的绝对路径")
-    if executable:
-        os.environ['PATH'] = str(Path(executable).parent) + os.pathsep + os.environ['PATH']
     codex = shutil.which(executable or 'codex')
+    if not codex and not executable:
+        nvm = Path(os.environ.get("NVM_DIR") or Path.home() / ".nvm")
+        versions = []
+        for candidate in (nvm / "versions/node").glob("v*/bin/codex"):
+            match = re.fullmatch(r"v(\d+)\.(\d+)\.(\d+)", candidate.parents[1].name)
+            if match and shutil.which(str(candidate)):
+                versions.append((tuple(map(int, match.groups())), str(candidate)))
+        if versions:
+            codex = max(versions)[1]
     if not codex:
         raise ValueError('找不到 Codex，请检查「设置」中的 CLI 路径')
+    directory = Path(codex).parent
+    # npm 包内的 codex.js 通过 /usr/bin/env node 启动，运行时在同一安装前缀的 bin 下。
+    for ancestor in Path(codex).resolve().parents:
+        if ancestor.name == "node_modules" and ancestor.parent.name == "lib":
+            node_bin = ancestor.parent.parent / "bin"
+            if (node_bin / "node").is_file():
+                os.environ["PATH"] = str(node_bin) + os.pathsep + os.environ["PATH"]
+            break
+    os.environ["PATH"] = str(directory) + os.pathsep + os.environ["PATH"]
     return codex
 
 

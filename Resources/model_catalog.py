@@ -28,9 +28,17 @@ def list_models(codex):
                 reply = json.loads(line)
                 if reply.get("id") == sequence and "method" not in reply:
                     if "error" in reply:
-                        break
+                        error = reply["error"]
+                        message = str(error.get("message", "")).lower()
+                        if error.get("code") == -32601:
+                            raise ValueError("当前 Codex CLI 缺少模型列表接口，请更新 CLI")
+                        if any(word in message for word in ("unauthorized", "not logged in", "authentication", "401")):
+                            raise ValueError("Codex 登录失效，请在终端运行 codex login 后重试")
+                        raise ValueError("Codex 拒绝了模型目录请求，请检查当前服务商和 CLI 配置")
                     return reply["result"]
-            raise ValueError("Codex 未返回模型列表，请检查 CLI 版本及登录状态")
+            if server.poll() == 127:
+                raise ValueError("Codex 启动失败，请选择终端 command -v codex 返回的入口并检查 Node 安装")
+            raise ValueError("Codex 服务提前退出，请检查该 CLI 路径能否运行 codex app-server")
 
         signal.signal(signal.SIGALRM, timeout)
         signal.alarm(25)
